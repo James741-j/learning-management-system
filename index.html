@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduVerse | Learning Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">📚 Edu<span>Verse</span></div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="showSection('dashboard',this)">🏠 Dashboard</a>
+            <a href="#" class="nav-item" onclick="showSection('courses',this)">📖 Courses</a>
+            <a href="#" class="nav-item" onclick="showSection('progress',this)">📊 Progress</a>
+            <a href="#" class="nav-item">📝 Assignments</a>
+            <a href="#" class="nav-item">🏆 Certificates</a>
+            <a href="#" class="nav-item">💬 Discussion</a>
+            <a href="#" class="nav-item">⚙️ Settings</a>
+        </nav>
+        <div class="sidebar-user"><div class="user-avatar">H</div><div><div class="user-name">Harshin</div><div class="user-role">Pro Learner</div></div></div>
+    </aside>
+    <main class="main" id="mainContent">
+        <!-- Dashboard -->
+        <section class="section" id="dashboardSection">
+            <div class="welcome-banner"><div class="welcome-text"><h1>Welcome back, <span class="gradient-text">Harshin</span>! 🎓</h1><p>You're making great progress! Keep up the momentum.</p></div><div class="streak-badge">🔥 12 Day Streak</div></div>
+            <div class="stats-grid" id="statsGrid"></div>
+            <div class="dashboard-grid">
+                <div class="card"><h3>📚 Continue Learning</h3><div id="continueList"></div></div>
+                <div class="card"><h3>🏆 Achievements</h3><div class="achievements" id="achievements"></div></div>
+            </div>
+            <div class="card" style="margin-top:1rem"><h3>📅 Upcoming Schedule</h3><div id="schedule"></div></div>
+        </section>
+        <!-- Courses -->
+        <section class="section" id="coursesSection" style="display:none">
+            <div class="section-header"><h2>All Courses</h2><div class="filter-group"><input type="text" placeholder="🔍 Search..." id="courseSearch" oninput="filterCourses()"><select onchange="filterCategory(this.value)"><option value="all">All Categories</option><option value="web">Web Development</option><option value="data">Data Science</option><option value="mobile">Mobile Dev</option><option value="design">Design</option><option value="ai">AI & ML</option></select></div></div>
+            <div class="courses-grid" id="coursesGrid"></div>
+        </section>
+        <!-- Progress -->
+        <section class="section" id="progressSection" style="display:none">
+            <h2>Your Progress</h2>
+            <div class="progress-overview" id="progressOverview"></div>
+            <div class="card" style="margin-top:1rem"><h3>📈 Learning Activity</h3><canvas id="activityChart" height="250"></canvas></div>
+        </section>
+    </main>
+    <!-- Course Detail Modal -->
+    <div class="modal-overlay" id="courseModal" onclick="closeModal()">
+        <div class="modal-lg" onclick="event.stopPropagation()">
+            <div class="modal-banner" id="modalBanner"></div>
+            <div class="modal-body">
+                <h2 id="modalTitle"></h2>
+                <div class="modal-meta" id="modalMeta"></div>
+                <p class="modal-desc" id="modalDesc"></p>
+                <h3>📋 Course Content</h3>
+                <div class="module-list" id="moduleList"></div>
+                <button class="btn-enroll" id="enrollBtn" onclick="enrollCourse()">Enroll Now — Free</button>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+</div>
+<script src="script.js"></script>
+</body></html>
